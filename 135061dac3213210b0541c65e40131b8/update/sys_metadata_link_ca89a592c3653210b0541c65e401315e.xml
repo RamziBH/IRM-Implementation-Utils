@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_metadata_link">
+    <sys_metadata_link action="INSERT_OR_UPDATE">
+        <directory>update</directory>
+        <documentkey>8b9c596733c1fe101467e317ee5c7b72</documentkey>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_transform_entry"&gt;
+    &lt;sys_transform_entry action="INSERT_OR_UPDATE"&gt;
+        &lt;choice_action&gt;ignore&lt;/choice_action&gt;
+        &lt;coalesce&gt;false&lt;/coalesce&gt;
+        &lt;coalesce_case_sensitive&gt;false&lt;/coalesce_case_sensitive&gt;
+        &lt;coalesce_empty_fields&gt;false&lt;/coalesce_empty_fields&gt;
+        &lt;date_format&gt;yyyy-MM-dd HH:mm:ss&lt;/date_format&gt;
+        &lt;map display_value="SGSOP_ENTITY hierarchy VF"&gt;a47cd56733c1fe101467e317ee5c7b5b&lt;/map&gt;
+        &lt;reference_value_field/&gt;
+        &lt;source_field&gt;[Script]&lt;/source_field&gt;
+        &lt;source_script&gt;&lt;![CDATA[answer = (function transformEntry(source) {
+
+    var s_value = source.u_upstream;
+    var c_id = '';
+    var entity = new GlideRecord('sn_grc_profile');
+    entity.addQuery('name', s_value);
+    entity.orderBy('sys_created_on');
+    entity.query();
+    if (entity.next()) {
+        c_id = entity.sys_id;
+    }
+    return c_id;
+
+})(source);]]&gt;&lt;/source_script&gt;
+        &lt;source_table&gt;u_sgsop_entity_hierarchy&lt;/source_table&gt;
+        &lt;sys_class_name&gt;sys_transform_entry&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;rben-hassine_admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2025-11-12 13:47:17&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;8b9c596733c1fe101467e317ee5c7b72&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;2&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;[Script]&lt;/sys_name&gt;
+        &lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_transform_entry_8b9c596733c1fe101467e317ee5c7b72&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;rben-hassine_admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2025-11-12 13:56:40&lt;/sys_updated_on&gt;
+        &lt;target_field&gt;upstream_profile&lt;/target_field&gt;
+        &lt;target_table&gt;sn_grc_m2m_profile_profile&lt;/target_table&gt;
+        &lt;use_source_script&gt;true&lt;/use_source_script&gt;
+    &lt;/sys_transform_entry&gt;
+&lt;/record_update&gt;
+</payload>
+        <sys_class_name>sys_metadata_link</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-03 14:02:43</sys_created_on>
+        <sys_id>ca89a592c3653210b0541c65e401315e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>[Script]</sys_name>
+        <sys_package display_value="IRM Implementation" source="135061dac3213210b0541c65e40131b8">135061dac3213210b0541c65e40131b8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="IRM Implementation">135061dac3213210b0541c65e40131b8</sys_scope>
+        <sys_update_name>sys_metadata_link_ca89a592c3653210b0541c65e401315e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-03 14:02:43</sys_updated_on>
+        <tablename>sys_transform_entry</tablename>
+    </sys_metadata_link>
+</record_update>

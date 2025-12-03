@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_metadata_link">
+    <sys_metadata_link action="INSERT_OR_UPDATE">
+        <directory>update</directory>
+        <documentkey>309c2d673305fe101467e317ee5c7b50</documentkey>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_transform_map"&gt;
+    &lt;sys_transform_map action="INSERT_OR_UPDATE"&gt;
+        &lt;active&gt;true&lt;/active&gt;
+        &lt;copy_empty_fields&gt;false&lt;/copy_empty_fields&gt;
+        &lt;create_new_record_on_empty_coalesce_fields&gt;false&lt;/create_new_record_on_empty_coalesce_fields&gt;
+        &lt;enforce_mandatory_fields&gt;No&lt;/enforce_mandatory_fields&gt;
+        &lt;name&gt;SGSOP- Types d'entité_sn_grc_profile_type&lt;/name&gt;
+        &lt;order&gt;100&lt;/order&gt;
+        &lt;run_business_rules&gt;true&lt;/run_business_rules&gt;
+        &lt;run_script&gt;false&lt;/run_script&gt;
+        &lt;script&gt;&lt;![CDATA[(function transformRow(source, target, map, log, isUpdate) {
+
+	// Add your code here
+
+})(source, target, map, log, action==="update");]]&gt;&lt;/script&gt;
+        &lt;source_table&gt;u_sgsop_types_d_entit__sn_grc_profile_type&lt;/source_table&gt;
+        &lt;sys_class_name&gt;sys_transform_map&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;rben-hassine_admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2025-11-12 14:57:48&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;309c2d673305fe101467e317ee5c7b50&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;SGSOP- Types d'entité_sn_grc_profile_type&lt;/sys_name&gt;
+        &lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_transform_map_309c2d673305fe101467e317ee5c7b50&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;rben-hassine_admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2025-11-12 14:57:48&lt;/sys_updated_on&gt;
+        &lt;target_table&gt;sn_grc_profile_type&lt;/target_table&gt;
+    &lt;/sys_transform_map&gt;
+&lt;/record_update&gt;
+</payload>
+        <sys_class_name>sys_metadata_link</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-03 14:01:49</sys_created_on>
+        <sys_id>38596d52c3653210b0541c65e401316e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SGSOP- Types d'entité_sn_grc_profile_type</sys_name>
+        <sys_package display_value="IRM Implementation" source="135061dac3213210b0541c65e40131b8">135061dac3213210b0541c65e40131b8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="IRM Implementation">135061dac3213210b0541c65e40131b8</sys_scope>
+        <sys_update_name>sys_metadata_link_38596d52c3653210b0541c65e401316e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-03 14:01:49</sys_updated_on>
+        <tablename>sys_transform_map</tablename>
+    </sys_metadata_link>
+</record_update>

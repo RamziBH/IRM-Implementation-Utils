@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>global.EnergirRiskandCompliance_Utils</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>aller vers Approval configuration, choisir le tableau sn_risk_advanced_risk_assessment_instance, si il y'A 1 qui est active avec priority 1 choisi priority 2, filter avec la methodologie apreés crée 4 level en bas dabs related list approval levels &#13;
+level 1 : approver type : scripted approvers: script : new x_gamlp_irm_risk_c.EnergirRiskandCompliance_Utils().getapprovalfirstlevel(parent, users, 0);&#13;
+level 2 : approver type : scripted approvers: script :  new x_gamlp_irm_risk_c.EnergirRiskandCompliance_Utils().getapprovalfirstlevel(parent, users, 1); &amp;&amp; condtion residual risk contains (modéré|| important|critique)&#13;
+level 3 : approver type : scripted approvers: script :new x_gamlp_irm_risk_c.EnergirRiskandCompliance_Utils().getapprovalfirstlevel(parent, users, 2);&#13;
+et condtion residual risk contains important ou critique&#13;
+level 4 :      approver type : scripted approvers: script new x_gamlp_irm_risk_c.EnergirRiskandCompliance_Utils().getapprovalfirstlevel(parent, users, 3); et condition residual risl contains critique&#13;
+ &#13;
+</description>
+        <mobile_callable>false</mobile_callable>
+        <name>EnergirRiskandCompliance_Utils</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var EnergirRiskandCompliance_Utils = Class.create();
+EnergirRiskandCompliance_Utils.prototype = {
+    initialize: function() {
+        this._logInfo = [this.type.toString()];
+        this.RISK_LEVEL = ["Faible", "Modéré", "Important", "Critique"];
+        this.FILTER_RED_RISK = "active=true^u_niveau_hierarchique=RCEX^department=dd2c2d9fdb80bac04578f076bf961934";
+        this.CHOICELEVEL = [
+            (assessor, parent, vpexecuSysId) => this._getUserFirstApproval(assessor, parent, vpexecuSysId),
+            (assessor, parent, vpexecuSysId) => this._getUsersecondApproval(assessor, parent, vpexecuSysId),
+            (assessor, parent, vpexecuSysId) => this._getUserthirdApproval(assessor, parent, vpexecuSysId),
+            (assessor, parent, vpexecuSysId) => this._getUserfourthApproval(assessor, parent, vpexecuSysId)
+        ];
+    },
+
+
+    getapprovalfirstlevel: function(parent, users, level) {
+        var assessor = this._getassessorANDvpexecu("sys_id=" + parent.assessor_user);
+        this._log('----------Start--------------', "EnergirIRM_Approval");
+
+        this._log(`getapprovalfirstlevel: Assessor (${assessor.name})`, "EnergirIRM_Approval");
+        var vpexu = this._getassessorANDvpexecu(this.FILTER_RED_RISK);
+        this._log(`getapprovalfirstlevel: VP Ex Québec(${vpexu.name})`, "EnergirIRM_Approval");
+        if (assessor) {
+            users.push(this.CHOICELEVEL[level](assessor, parent, vpexu.sys_id));
+        }
+    },
+
+    _getassessorANDvpexecu: function(filter) {
+        var assessor = new GlideAggregate("sys_user");
+        assessor.addEncodedQuery(filter);
+        assessor.query();
+        if (assessor.next()) {
+            return assessor;
+        }
+    },
+
+    _getUserFirstApproval: function(assessor, parent, vpexecuSysId) {
+        return ((assessor.u_chef_service && assessor.u_chef_service.sys_id) ||
+            (!parent.summary_residual_risk_score.includes(this.RISK_LEVEL[0]) && assessor.u_directeur_superieur && assessor.u_directeur_superieur.sys_id) ||
+            (!parent.summary_residual_risk_score.includes(this.RISK_LEVEL[0]) && assessor.u_vp && assessor.u_vp.sys_id) || !parent.summary_residual_risk_score.includes(this.RISK_LEVEL[0]) && vpexecuSysId || "");
+    },
+
+    _getUsersecondApproval: function(assessor, parent, vpexecuSysId) {
+        return ((assessor.u_directeur_superieur && assessor.u_chef_service && assessor.u_directeur_superieur.sys_id) ||
+            (assessor.u_vp && assessor.u_directeur_superieur && !parent.summary_residual_risk_score.includes(this.RISK_LEVEL[1]) && assessor.u_vp.sys_id) || (!parent.summary_residual_risk_score.includes(this.RISK_LEVEL[1]) && vpexecuSysId) || "");
+    },
+    _getUserthirdApproval: function(assessor, parent, vpexecuSysId) {
+        return ((assessor.u_vp && assessor.u_chef_service && assessor.u_directeur_superieur && assessor.u_vp.sys_id) || (!parent.summary_residual_risk_score.includes(this.RISK_LEVEL[2]) && assessor.u_vp && assessor.u_directeur_superieur && vpexecuSysId) || "");
+    },
+    _getUserfourthApproval: function(assessor, parent, vpexecuSysId) {
+        return ((assessor.u_directeur_superieur && assessor.u_chef_service && vpexecuSysId || ""));
+    },
+
+
+    _log: function(message, source) {
+        if (!this._logInfo) this._logInfo = [this.type.toString()];
+        this._logInfo.push(message, source);
+        gs.debug(this._logInfo.join('\n'), this.type);
+
+
+    },
+
+    type: 'EnergirRiskandCompliance_Utils'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-03 13:27:52</sys_created_on>
+        <sys_id>41712912c3613210b0541c65e4013170</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>EnergirRiskandCompliance_Utils</sys_name>
+        <sys_package display_value="IRM Implementation" source="135061dac3213210b0541c65e40131b8">135061dac3213210b0541c65e40131b8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="IRM Implementation">135061dac3213210b0541c65e40131b8</sys_scope>
+        <sys_update_name>sys_script_include_41712912c3613210b0541c65e4013170</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-03 13:35:19</sys_updated_on>
+    </sys_script_include>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>41712912c3613210b0541c65e4013170</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-03 13:27:51</sys_created_on>
+        <sys_id>df812d1ec3613210b0541c65e4013176</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-03 13:27:51</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>
